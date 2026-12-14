@@ -48,6 +48,49 @@ Wi-Fiはステーションモードで接続し、最大20秒待ちます。低�
 
 ## 実行単位
 
+実線は日常の測定・相談、点線はBotの更新を示します。FoundryとGothamは別々に動くため、通常のBot更新中も測定を続けられます。
+
+```mermaid
+flowchart TB
+    P["Pico 2 WH<br/>鉢のセンサー"]
+    S["Slack"]
+    W["Open-Meteo"]
+    GH["GitHub Actions<br/>テスト・梱包"]
+
+    subgraph PC["OTVOC ｜ Windows PC"]
+        F["Foundry / Collector<br/>10分ごとに測定"]
+        G["Gotham<br/>Slack Bot・朝7時の通知"]
+        O["Ontology<br/>鉢ごとの照会・集計"]
+        DB[("SQLite<br/>測定値・水やり履歴")]
+        A["AIP<br/>質問の分類・助言"]
+        L["Ollama<br/>qwen3:0.6b"]
+        R["Self-hosted Runner<br/>配備用ZIPを受信"]
+        AP["Apollo<br/>検証・切り替え・復旧"]
+
+        F -->|測定値・欠測を保存| DB
+        G <-->|状態照会・水やり記録| O
+        O <-->|読み書き| DB
+        G <-->|相談と回答| A
+        A <-->|ローカルHTTP| L
+        R -.->|固定タスクを起動| AP
+        AP -.->|Botを更新| G
+    end
+
+    P <-->|HTTPで測定要求・JSON応答| F
+    S <-->|質問・返信・定時通知| G
+    W -->|天気予報| G
+    GH -.->|配備用ZIP| R
+
+    classDef measure fill:#e6f6ee,stroke:#23855b,color:#10432e
+    classDef bot fill:#e6f3ff,stroke:#2774ab,color:#133d5c
+    classDef ai fill:#fff2dc,stroke:#bf7619,color:#693b06
+    classDef deploy fill:#f4ebff,stroke:#8857ac,color:#492467
+    class F,O,DB measure
+    class G bot
+    class A,L ai
+    class R,AP deploy
+```
+
 | 実行単位 | 技術 | 起動と役割 |
 | --- | --- | --- |
 | Foundry / Collector | Python標準ライブラリ、HTTP、sqlite3 | Windowsタスクで起動し、600秒間隔で収集 |
