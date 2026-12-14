@@ -25,7 +25,18 @@ Picoはセンサーを読み出す小さなHTTPサーバーです。測定を始
 
 ### 室内で使うPCと通信
 
-**OTVOC製のWindowsノートPC** を収集サーバーとして使います。家庭内LANを通じてPicoから10分ごとに測定値を取得し、PC内のSQLiteに保存します。同じPCでSlack Bot、CPUで推論するOllama、GitHub Actionsのセルフホストランナーも動かします。
+**OTVOC N1**（WindowsノートPC）を収集サーバーとして使います。
+
+| 項目 | 実機で確認した仕様 |
+| --- | --- |
+| メーカー・製品名 | OTVOC N1（BIOSの `SystemManufacturer` / `SystemProductName`） |
+| ベースボード製品名 | VOCBook15（BIOSの `BaseBoardProduct`） |
+| CPU | Intel Celeron N5100 @ 1.10 GHz |
+| 搭載メモリ | 16 GB（物理メモリ） |
+
+2026年12月14日に実機のWindowsから取得しました。製品名とベースボード名は、BIOSで別々に報告されるため分けて記載しています。
+
+家庭内LANを通じてPicoから10分ごとに測定値を取得し、PC内のSQLiteに保存します。同じPCでSlack Bot、CPUで推論するOllama、GitHub Actionsのセルフホストランナーも動かします。
 
 ## Picoの配線
 
