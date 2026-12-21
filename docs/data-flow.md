@@ -64,10 +64,14 @@ sequenceDiagram
     end
     G-->>U: 今日の確認事項と根拠
     U->>U: 土を確かめ、必要なら水やり
-    U->>G: /negi water
+    U->>G: /negi water または @NegiOps 水やった。
     G->>O: 操作の重複を確認して時刻を記録
     G-->>U: 記録した時刻を日本時間で返信
 ```
+
+## バッテリーの確認
+
+Gothamは本人の満充電報告を受け取り、SQLiteに最新の期限を保存します。期限が来たら送信試行時刻を記録し、Slackで残量確認を促します。
 
 ## GitHub ActionsからOTVOCへの配備
 
