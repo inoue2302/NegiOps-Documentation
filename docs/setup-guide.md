@@ -47,7 +47,7 @@ Set-Location host
 poetry run python -m operational.gotham.bot --database ../data/test.sqlite3
 ```
 
-`/negi status` で時刻と4項目、`/negi health` で収集状態を確認します。試験DBで `/negi water` を1回実行し、`/negi advice` に時刻が反映されることを確かめます。朝7時の通知は日本時間と投稿先も確認します。
+`/negi status` で時刻と4項目、`/negi health` で収集状態を確認します。試験DBで `/negi water` を1回実行し、`/negi advice` に時刻が反映されることを確かめます。通知にはSQLiteの移行007が必要です。試験用チャンネルで `@NegiOps 満充電` に対して5日後の予定が返ることを確認します。朝7時の通知は日本時間と投稿先も確認します。
 
 ## 4　セルフホストランナーで配備を試験する
 

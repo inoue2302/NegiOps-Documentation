@@ -18,7 +18,7 @@ flowchart TB
     F -->|Wi-Fi 経由で測定要求| P
     P -->|JSON 4項目| F
     W["Open-Meteo"] -->|天気予報| G
-    G <-->|相談・通知・水やり記録| U["Slack"]
+    G <-->|相談・通知・水やりと満充電の記録| U["Slack"]
 ```
 
 ## Palantirの設計から取り入れたこと
